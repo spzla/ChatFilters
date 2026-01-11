@@ -16,7 +16,8 @@ It works by not allowing the message to appear if it matches a pattern specified
 - I'd like to remake pattern matching to use a more standardized system thats supports flags input and doesn't require the user to match the whole string.
 
 ## Do I need anything else?
-This mod uses [YetAnotherConfigLib](https://modrinth.com/mod/yacl) for configuration. While it should work fine without it, you won't be able to modify any configuration options in-game.
+- [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib)
+- [Fabric API](https://github.com/FabricMC/fabric-api)
 
 ## How do I Report Issues?
 Please use the [issue tracker](https://github.com/spzla/chatfilters/issues) linked at the top of the page to report any issues you encounter when using the mod. Include information about your mod list and attach any crash reports or logs you have.
