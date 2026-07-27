@@ -4,14 +4,13 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.ListOption;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
-import dev.isxander.yacl3.api.controller.CyclingListControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.spzla.chatfilters.client.FilterMode;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.IOException;
@@ -75,11 +74,11 @@ public class ChatFiltersConfig {
 
     public Screen makeScreen(Screen parent) {
         return YetAnotherConfigLib.createBuilder()
-                .title(Text.translatable("chatfilters.general.title"))
+                .title(Component.translatable("chatfilters.general.title"))
                 .category(ConfigCategory.createBuilder()
-                        .name(Text.translatable("chatfilters.general.title"))
+                        .name(Component.translatable("chatfilters.general.title"))
                         .option(Option.<Boolean>createBuilder()
-                                .name(Text.translatable("chatfilters.option.enabled"))
+                                .name(Component.translatable("chatfilters.option.enabled"))
                                 .binding(
                                         true,
                                         () -> enabled,
@@ -88,7 +87,7 @@ public class ChatFiltersConfig {
                                 .controller(TickBoxControllerBuilder::create)
                                 .build())
                         .option(Option.<FilterMode>createBuilder()
-                                .name(Text.translatable("chatfilters.option.filtermode"))
+                                .name(Component.translatable("chatfilters.option.filtermode"))
                                 .binding(
                                         FilterMode.BLACKLIST,
                                         () -> filterMode,
@@ -98,7 +97,7 @@ public class ChatFiltersConfig {
                                         .enumClass(FilterMode.class))
                                 .build())
                         .option(ListOption.<String>createBuilder()
-                                .name(Text.translatable("chatfilters.option.blacklist"))
+                                .name(Component.translatable("chatfilters.option.blacklist"))
                                 .binding(
                                         new ArrayList<>(),
                                         () -> blacklist,
@@ -108,7 +107,7 @@ public class ChatFiltersConfig {
                                 .initial("")
                                 .build())
                         .option(ListOption.<String>createBuilder()
-                                .name(Text.translatable("chatfilters.option.whitelist"))
+                                .name(Component.translatable("chatfilters.option.whitelist"))
                                 .binding(
                                         new ArrayList<>(),
                                         () -> whitelist,

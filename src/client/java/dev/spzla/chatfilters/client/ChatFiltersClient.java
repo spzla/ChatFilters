@@ -3,7 +3,7 @@ package dev.spzla.chatfilters.client;
 import dev.spzla.chatfilters.client.config.ChatFiltersConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,7 +21,7 @@ public class ChatFiltersClient implements ClientModInitializer {
         ClientReceiveMessageEvents.ALLOW_CHAT.register((text, signedMessage, gameProfile, parameters, instant) -> this.filterMessage(text));
     }
 
-    private boolean filterMessage(Text message) {
+    private boolean filterMessage(Component message) {
         if (!getConfig().enabled) return true;
 
         if (getConfig().filterMode == FilterMode.BLACKLIST) {
